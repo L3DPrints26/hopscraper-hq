@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Under the Tree Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f6f2;--card:#fff;--line:#e4e7ec;--soft:#f2f4f7;--text:#101828;--muted:#667085;--faint:#98a2b3;--accent:#14573a;--accent2:#9fd6b0;--pos:#047857;--warn:#b54708;--neg:#b42318}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+main{max-width:1120px;margin:0 auto;padding:24px 20px 48px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+h1{margin:0;font-size:20px;font-weight:600;letter-spacing:-.01em}
+h1 span{color:var(--muted);font-weight:400}
+.hright{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));margin-bottom:12px}
+.k{color:var(--muted);font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+.v{font-size:26px;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.s{color:var(--muted);font-size:12.5px}
+.delta{font-size:12px;font-weight:600;margin-left:6px}
+.up{color:var(--pos)}.down{color:var(--neg)}.flat{color:var(--faint)}
+.pos{color:var(--pos)}.warn{color:var(--warn)}.neg{color:var(--neg)}
+h2{font-size:14px;font-weight:600;margin:0}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chart{width:100%;height:250px;display:block}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.seg button{background:#fff;color:var(--muted);border:0;border-left:1px solid var(--line);padding:5px 11px;font:inherit;font-size:12.5px;cursor:pointer}
+.seg button:first-child{border-left:0}.seg button.on{background:var(--soft);color:var(--text);font-weight:600}
+.grid2{display:grid;gap:12px;grid-template-columns:1fr;margin-top:12px}
+@media(min-width:820px){.grid2{grid-template-columns:1fr 1fr}}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:11.5px;font-weight:500;color:var(--muted);text-align:left;padding:0 4px 6px;text-transform:uppercase;letter-spacing:.04em}
+th.r,td.r{text-align:right}
+td{padding:7px 4px;border-top:1px solid var(--line);vertical-align:middle}
+.bar{height:4px;background:var(--soft);border-radius:2px;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:var(--accent)}
+.empty{color:var(--muted);padding:6px 0}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:500;background:#fff}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--faint)}
+.dot.pos{background:var(--pos)}.dot.warn{background:var(--warn)}.dot.neg{background:var(--neg)}
+.funnel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.step{background:var(--soft);border-radius:8px;padding:10px 12px}
+.step .v{font-size:20px}
+.mini{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.stars{color:#f59e0b;letter-spacing:1px}.stars i{color:#e4e7ec;font-style:normal}
+.dist{display:grid;grid-template-columns:28px 1fr 34px;gap:6px 8px;align-items:center;font-size:12.5px;color:var(--muted)}
+.rev{border-top:1px solid var(--line);padding:11px 0}.rev:first-child{border-top:0;padding-top:2px}
+.rev b{color:var(--text)}
+a{color:var(--accent);text-decoration:none}
+.foot{color:var(--faint);font-size:12px;margin-top:16px;line-height:1.6}
+.warnbox{background:#fffaeb;border:1px solid #fedf89;color:#93370d;border-radius:8px;padding:8px 12px;font-size:12.5px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+
+body{background:linear-gradient(180deg,#e3f1e8 0,var(--bg) 220px) no-repeat,var(--bg)}
+header{background:linear-gradient(135deg,#14573a,#c9243a);color:#fff;border-radius:16px;padding:14px 20px;box-shadow:0 6px 18px rgba(20,87,58,.3);margin-bottom:20px}
+h1{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;font-size:30px;letter-spacing:.01em;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+h1 span{color:#fbe9c0;font-weight:400}
+.hright{color:#fbe9c0}.hright a{color:#fff}
+.card{border-radius:16px;border:1px solid #e3e6f5;box-shadow:0 2px 4px rgba(16,24,40,.04),0 8px 20px rgba(80,90,160,.09);padding:18px 20px}
+.kpis{gap:14px;margin-bottom:14px}
+.kpis .card{border-top:4px solid var(--ka,#14573a)}
+.kpis .card:nth-child(5n+1){--ka:#14573a}.kpis .card:nth-child(5n+2){--ka:#06b6d4}.kpis .card:nth-child(5n+3){--ka:#f59e0b}.kpis .card:nth-child(5n+4){--ka:#ec4899}.kpis .card:nth-child(5n+5){--ka:#10b981}
+.v{font-size:34px;font-weight:800;letter-spacing:-.03em}
+.delta{font-size:12.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:#f2f4f7}
+.delta.up{background:#d1fae5;color:#047857}.delta.down{background:#fee2e2;color:#b42318}
+h2{font-size:15px;font-weight:700}
+.grid2{gap:14px;margin-top:14px}
+.seg button.on{background:#14573a;color:#fff}
+.pill{color:var(--text)}
+
+main{padding:12px 16px 14px;max-width:none}
+header{padding:8px 16px;margin-bottom:10px}h1{font-size:24px}
+.kpis{gap:10px;margin-bottom:10px}.card{padding:10px 14px}.v{font-size:28px;margin-top:0}
+.kpis .card{padding:8px 14px}
+.chart{height:calc(208px + (100vh - 768px)*.6);min-height:140px}
+.head{margin-bottom:6px}
+.grid4{display:grid;gap:10px;margin-top:10px;grid-template-columns:1.2fr .8fr 1fr 1.15fr 1.25fr}
+@media(max-width:1000px){.grid4{grid-template-columns:1fr 1fr}}
+.scr{display:flex;flex-direction:column;height:calc(284px + (100vh - 768px)*.4);min-height:210px;overflow:hidden}.scr .in,.rat #reviews{overflow:auto;flex:1;min-height:0}
+.step{padding:5px 8px}.step .v{font-size:18px}.step .k{font-size:10.5px}.step .s{font-size:11px}.funnel,.mini{gap:6px}.mini{margin-top:6px}
+.foot{display:none}
+#countries th,#countries td{padding-left:2px;padding-right:2px;font-size:12px}#countries th{font-size:10px}
+#chNote,#fNote{display:none}
+.dist2{display:grid;gap:2px;margin-bottom:6px}.srow{display:grid;grid-template-columns:24px 1fr 96px;gap:6px;align-items:center;font-size:12px;cursor:pointer;padding:1px 4px;border-radius:6px}.srow:hover{background:var(--soft)}.srow.on{background:#fbe9c0}.rat .head{margin-bottom:2px}
+.card:has(#kNet),.card:has(#kMon),.card:has(#kBuy),.card:has(#kClub),.card:has(#prods){display:none!important}
+/* phones: one column, no inner scrolling */
+@media(max-width:640px){main{padding:10px 10px 18px}.grid4{grid-template-columns:minmax(0,1fr)}.scr{height:auto;min-height:0;overflow:visible}.scr .in,.rat #reviews{overflow:visible}.chart{height:190px}.seg button{padding-left:9px;padding-right:9px}}</style>
+</head>
+<body>
+<div id="lock" hidden style="position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9">
+<form id="lockForm" class="card" style="width:100%;max-width:340px">
+<h2 style="margin-bottom:4px">Under the Tree Dashboard</h2><p class="s" style="margin:0 0 14px">Enter the password to view.</p>
+<input id="lockPw" type="password" autocomplete="current-password" required style="width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font:inherit">
+<label class="s" style="display:flex;gap:6px;align-items:center;margin:10px 0 14px"><input id="lockKeep" type="checkbox" checked> Remember on this device</label>
+<button style="width:100%;padding:9px;border:0;border-radius:8px;background:var(--accent);color:#fff;font:inherit;font-weight:600;cursor:pointer">Unlock</button>
+<p id="lockErr" class="neg s" style="margin:10px 0 0"></p></form></div>
+
+<main id="app" hidden>
+<header>
+  <h1>Under the Tree <span>Dashboard</span></h1>
+  <div class="hright"><span id="livepill"></span><span id="upd"></span><a href="#" id="out" title="Forget the password on this device">Lock</a></div>
+</header>
+<div id="warn"></div>
+
+<div class="kpis">
+  <div class="card"><div class="k">Net earnings</div><div class="v" id="kNet">$0</div><div class="s" id="kNetS">after Apple's cut</div></div>
+  <div class="card"><div class="k">This month</div><div class="v" id="kMon">$0</div><div class="s" id="kMonS"></div></div>
+  <div class="card"><div class="k">Downloads</div><div class="v" id="kDl">0</div><div class="s" id="kDlS"></div></div>
+  <div class="card"><div class="k">Purchases</div><div class="v" id="kBuy">0</div><div class="s" id="kBuyS"></div></div>
+  <div class="card"><div class="k">Club members</div><div class="v" id="kClub">–</div><div class="s" id="kClubS">active subscriptions</div></div>
+  <div class="card"><div class="k">Rating</div><div class="v" id="kRate">–</div><div class="s" id="kRateS">no reviews yet</div></div>
+</div>
+
+<div class="card">
+  <div class="head"><h2 id="chTitle">Net earnings</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <div class="seg" id="metric"><button data-m="cum">Earnings</button><button data-m="daily">Daily</button><button data-m="dl" class="on">Downloads</button><button data-m="traffic">Store traffic</button><button data-m="use">Sessions</button></div>
+      <div class="seg" id="range"><button data-r="7">7D</button><button data-r="30" class="on">30D</button><button data-r="0">All</button></div>
+    </div></div>
+  <svg class="chart" id="chart" viewBox="0 0 1000 250"></svg>
+  <div class="s" id="chNote" style="margin-top:6px"></div>
+</div>
+
+<div class="grid4">
+  <div class="card scr"><div class="head"><h2>App Store funnel <span class="s" style="font-weight:400">· last 7 days</span></h2></div>
+    <div class="funnel">
+      <div class="step"><div class="k">Impressions</div><div class="v" id="fImp">–</div></div>
+      <div class="step"><div class="k">Page views</div><div class="v" id="fPv">–</div><div class="s" id="fPvS"></div></div>
+      <div class="step"><div class="k">Downloads</div><div class="v" id="fDl">–</div><div class="s" id="fDlS"></div></div>
+    </div>
+    <div class="mini">
+      <div class="step"><div class="k">Sessions</div><div class="v" id="uSes">–</div><div class="s" id="uSesS"></div></div>
+      <div class="step"><div class="k">Crashes</div><div class="v" id="uCr">–</div><div class="s" id="uCrS"></div></div>
+    </div>
+    <div class="s" id="fNote" style="margin-top:8px"></div>
+  </div>
+  <div class="card scr"><div class="head"><h2>Top products</h2></div><div class="in"><table id="prods"></table></div></div>
+  <div class="card scr"><div class="head"><h2>Devices &amp; status</h2></div><div class="in"><div id="devices"></div><div id="status" style="margin-top:10px"></div></div></div>
+  <div class="card scr"><div class="head"><h2>Countries</h2></div><div class="in"><table id="countries"></table></div></div>
+  <div class="card scr rat"><div class="head"><h2>Ratings</h2><div class="seg" id="rf"><button data-f="all" class="on">All</button></div></div><div id="dist"></div><div class="in" id="reviews"></div></div>
+</div>
+
+<p class="foot">Sales come from Apple's daily report, published the morning after. Net earnings are what you keep after Apple's commission, in US dollars (other currencies converted approximately). Apple pays out about a month after each month closes. Store traffic, sessions and crashes come from App Analytics, run about a day behind, and only count people who share analytics with developers.</p>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n||0).toLocaleString();
+const money=n=>(n<0?'-':'')+'$'+(Math.abs(n)>=1000?Math.round(Math.abs(n)).toLocaleString():Math.abs(n||0).toFixed(2));
+const pct=(a,b)=>b?(100*a/b).toFixed(a/b<0.1?1:0)+'%':'–';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ago=d=>{const m=(Date.now()-new Date(d))/6e4;return m<1?'just now':m<60?Math.round(m)+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+const STATE={READY_FOR_SALE:['Live on the App Store','pos'],READY_FOR_DISTRIBUTION:['Live on the App Store','pos'],PROCESSING_FOR_DISTRIBUTION:['Going live','warn'],WAITING_FOR_REVIEW:['Waiting for review','warn'],IN_REVIEW:['In review','warn'],PENDING_DEVELOPER_RELEASE:['Approved, waiting for release','warn'],REJECTED:['Rejected','neg'],METADATA_REJECTED:['Metadata rejected','neg'],DEVELOPER_REJECTED:['Removed from review','neg'],UNRESOLVED_ISSUES:['Rejected','neg'],PREPARE_FOR_SUBMISSION:['Preparing','flat'],READY_FOR_REVIEW:['Ready to submit','flat'],COMPLETE:['Complete','pos'],CANCELING:['Cancelling','neg']};
+const nice=s=>STATE[s]?STATE[s][0]:String(s||'').toLowerCase().replace(/_/g,' ');
+const tone=s=>STATE[s]?STATE[s][1]:'';
+const CN={US:'United States',GB:'United Kingdom',CA:'Canada',AU:'Australia',DE:'Germany',FR:'France',JP:'Japan',CN:'China',IN:'India',BR:'Brazil',MX:'Mexico',ES:'Spain',IT:'Italy',NL:'Netherlands',SE:'Sweden',KR:'South Korea',RU:'Russia',TR:'Turkey',PH:'Philippines',ID:'Indonesia',NZ:'New Zealand',IE:'Ireland',SG:'Singapore',ZA:'South Africa',PL:'Poland',CH:'Switzerland',NO:'Norway',DK:'Denmark',FI:'Finland',BE:'Belgium',AT:'Austria',PT:'Portugal',AR:'Argentina',CL:'Chile',CO:'Colombia',SA:'Saudi Arabia',AE:'UAE',IL:'Israel',TH:'Thailand',MY:'Malaysia',VN:'Vietnam',TW:'Taiwan',HK:'Hong Kong',UA:'Ukraine',EG:'Egypt',NG:'Nigeria',PK:'Pakistan'};
+let D=null,metric='dl',range=30,rfilter='all';
+
+const sum=(arr,f)=>arr.reduce((a,x)=>a+(f(x)||0),0);
+const split=(days,n)=>[days.slice(-n),days.slice(-2*n,-n)];
+function delta(cur,prev){if(!prev&&!cur)return '';if(!prev)return '<span class="delta up">new</span>';const d=(cur-prev)/prev*100;const c=d>0.5?'up':d<-0.5?'down':'flat';return `<span class="delta ${c}">${d>0?'▲':d<0?'▼':''}${Math.abs(d).toFixed(0)}%</span>`}
+const anDays=()=>{const b=(D.analytics&&D.analytics.byDate)||{};return Object.keys(b).sort().map(d=>({date:d,...b[d]}))};
+const md=d=>d.slice(5).replace('-','/');
+
+function chart(){
+  const svg=$('chart'),ana=metric==='traffic'||metric==='use';let src=ana?anDays():(D.days||[]);
+  const all=src;if(range)src=src.slice(-range);
+  $('chTitle').textContent={cum:'Net earnings (cumulative)',daily:'Net earnings per day',dl:'Downloads per day',traffic:'Store impressions & page views',use:'Sessions per day'}[metric];
+  $('chNote').innerHTML='';
+  if(!src.length){svg.setAttribute('viewBox','0 0 1000 250');svg.innerHTML=`<text x="500" y="125" fill="#98a2b3" font-size="15" text-anchor="middle">${ana?'App Analytics arrives a day or two after it was switched on':'No sales data yet'}</text>`;return}
+  let val,s2=null,isMoney=false;
+  if(metric==='cum'){let run=sum(all.slice(0,all.length-src.length),d=>d.keptUSD);val=src.map(d=>run+=d.keptUSD);isMoney=true}
+  else if(metric==='daily'){val=src.map(d=>d.keptUSD);isMoney=true}
+  else if(metric==='dl')val=src.map(d=>d.downloads);
+  else if(metric==='traffic'){val=src.map(d=>d.impressions||0);s2=src.map(d=>d.pageViews||0);$('chNote').innerHTML='<span style="color:#14573a">━</span> impressions &nbsp; <span style="color:#9fd6b0">╍</span> product page views'}
+  else val=src.map(d=>d.sessions||0);
+  const W=Math.max(300,Math.round(svg.getBoundingClientRect().width)||1000),H=250,pl=56,pr=12,pt=12,pb=26,n=src.length,max=Math.max(isMoney?1:4,...val,...(s2||[]));
+  const mag=Math.pow(10,Math.floor(Math.log10(max))),top=Math.ceil(max/mag)*mag;
+  const x=i=>n===1?(pl+W-pr)/2:pl+(W-pl-pr)*i/(n-1),y=v=>H-pb-(H-pt-pb)*v/top;
+  const lbl=v=>isMoney?(top>=10?'$'+Math.round(v).toLocaleString():money(v)):fmt(v);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  let g='';
+  for(let k=0;k<=4;k++){const vv=top*k/4,yy=y(vv);g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="#eef0f3"/><text x="${pl-8}" y="${yy+4}" fill="#98a2b3" font-size="11" text-anchor="end">${lbl(vv)}</text>`}
+  if(metric==='daily'||metric==='dl'){const bw=Math.max(3,(W-pl-pr)/n*0.62);val.forEach((v,i)=>g+=`<rect x="${x(i)-bw/2}" y="${y(v)}" width="${bw}" height="${Math.max(0,H-pb-y(v))}" rx="2" fill="#14573a"><title>${src[i].date}: ${lbl(v)}</title></rect>`)}
+  else{const line=a=>a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ');
+    g+=`<path d="${line(val)} L${x(n-1)},${H-pb} L${x(0)},${H-pb} Z" fill="#14573a" opacity=".16"/><path d="${line(val)}" fill="none" stroke="#14573a" stroke-width="2"/>`;
+    if(s2)g+=`<path d="${line(s2)}" fill="none" stroke="#9fd6b0" stroke-width="2" stroke-dasharray="5 4"/>`;
+    if(n<=40)val.forEach((v,i)=>g+=`<circle cx="${x(i)}" cy="${y(v)}" r="2.6" fill="#14573a"><title>${src[i].date}: ${lbl(v)}</title></circle>`)}
+  const step=Math.max(1,Math.ceil(n/7));for(let i=0;i<n;i+=step)g+=`<text x="${x(i)}" y="${H-8}" fill="#98a2b3" font-size="11" text-anchor="middle">${md(src[i].date)}</text>`;
+  svg.innerHTML=g;
+}
+
+function render(){
+  $('app').hidden=false;
+  const days=D.days||[],an=anDays(),st=D.status;
+  const net=sum(days,d=>d.keptUSD),paid=sum(days,d=>d.paidUSD),dl=sum(days,d=>d.downloads),buys=sum(days,d=>d.purchases),refunds=sum(days,d=>d.refunds);
+  const [L7,P7]=split(days,7);
+  $('livepill').innerHTML=st?`<span class="pill"><span class="dot ${tone(st.state)}"></span>${esc(nice(st.state))} · v${esc(st.version)}</span>`:'';
+  $('upd').textContent='Updated '+ago(D.updated);
+  const vendorMissing=(D.errors||[]).some(e=>/vendor number/.test(e)),errs=(D.errors||[]).filter(e=>!/vendor number/.test(e));
+  $('warn').innerHTML=vendorMissing?'<div class="warnbox">Sales numbers will appear once the vendor number is added on the Mac.</div>':errs.length?`<div class="warnbox">Some data didn't load: ${esc(errs.join('; ').slice(0,220))}</div>`:'';
+  // KPIs
+  const k7=sum(L7,d=>d.keptUSD);
+  $('kNet').textContent=money(net);$('kNetS').innerHTML=(paid?'players paid '+money(paid)+' · ':'')+'7d '+money(k7)+delta(k7,sum(P7,d=>d.keptUSD));
+  const ym=new Date().toISOString().slice(0,7),mdays=days.filter(d=>d.date.startsWith(ym)),mnet=sum(mdays,d=>d.keptUSD);
+  const now=new Date(),dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+  $('kMon').textContent=money(mnet);$('kMonS').textContent=mdays.length?`on pace for ${money(mnet/mdays.length*dim)}`:'';
+  const d7=sum(L7,d=>d.downloads);$('kDl').textContent=fmt(dl);$('kDlS').innerHTML='7d '+fmt(d7)+delta(d7,sum(P7,d=>d.downloads));
+  $('kBuy').textContent=fmt(buys);$('kBuyS').textContent=`${pct(buys,dl)} of downloads${refunds?` · ${refunds} refunded`:''}`;
+  if(D.subs){$('kClub').textContent=fmt(D.subs.active);$('kClubS').textContent=`as of ${md(D.subs.date)}${D.subs.trials?` · ${D.subs.trials} on trial`:''}${D.subs.billingRetry?` · ${D.subs.billingRetry} payment issue`:''}`}
+  const rv=D.reviews||[];
+  {const sr=(D.storeRating||D.ratings);if(sr||rv.length){const av=sr?sr.avg:sum(rv,r=>r.rating)/rv.length,tot=sr?sr.count:rv.length;$('kRate').innerHTML=`${av.toFixed(1)}<span class="stars" style="font-size:16px;margin-left:4px">★</span>`;$('kRateS').textContent=`${tot} rating${tot==1?'':'s'}`}}
+  // funnel
+  const a7=an.slice(-7);
+  if(an.length){const imp=sum(a7,d=>d.impressions),pv=sum(a7,d=>d.pageViews),fd=sum(a7,d=>d.firstDownloads),ses=sum(a7,d=>d.sessions),dev=sum(a7,d=>d.activeDevices),cr=sum(a7,d=>d.crashes),del=sum(a7,d=>d.deletions);
+    $('fImp').textContent=fmt(imp);$('fPv').textContent=fmt(pv);$('fPvS').textContent=pct(pv,imp)+' of impressions';$('fDl').textContent=fmt(fd);$('fDlS').textContent=pct(fd,pv)+' of page views';
+    $('uSes').textContent=fmt(ses);$('uSesS').textContent=dev?`${(ses/Math.max(1,dev/a7.length)).toFixed(1)} per active device`:'';
+    $('uCr').textContent=fmt(cr);$('uCrS').textContent=(ses?pct(cr,ses)+' of sessions':'')+(del?` · ${fmt(del)} deletions`:'');$('fNote').textContent=''}
+  else $('fNote').textContent=D.analytics&&D.analytics.requested?'App Analytics is switched on. Apple starts delivering it a day or two later.':'App Analytics not available yet.';
+  // products
+  const P={};days.forEach(d=>Object.entries(d.products||{}).forEach(([n,p])=>{const q=P[n]=P[n]||{units:0,refunds:0,keptUSD:0,sub:p.sub};q.units+=p.units;q.refunds+=p.refunds||0;q.keptUSD+=p.keptUSD}));
+  const pl=Object.entries(P).sort((a,b)=>b[1].keptUSD-a[1].keptUSD),pm=Math.max(1e-9,...pl.map(p=>p[1].keptUSD));
+  $('prods').innerHTML=pl.length?'<tr><th>Product</th><th class="r">Sold</th><th class="r">Net</th></tr>'+pl.map(([n,p])=>`<tr><td>${esc(n)}${p.sub?' <span class="s">· subscription</span>':''}<div class="bar"><i style="width:${Math.max(2,100*p.keptUSD/pm)}%"></i></div></td><td class="r">${p.units}${p.refunds?` <span class="s">(−${p.refunds})</span>`:''}</td><td class="r">${money(p.keptUSD)}</td></tr>`).join(''):'<tr><td class="empty">No purchases yet.</td></tr>';
+  // countries
+  const C={};days.forEach(d=>Object.entries(d.countries||{}).forEach(([c,v])=>{const q=C[c]=C[c]||{downloads:0,purchases:0,keptUSD:0};if(typeof v==='number')q.purchases+=v;else{q.downloads+=v.downloads;q.purchases+=v.purchases;q.keptUSD+=v.keptUSD}}));
+  const cl=Object.entries(C).sort((a,b)=>(b[1].downloads+b[1].purchases*5)-(a[1].downloads+a[1].purchases*5)).slice(0,10);
+  $('countries').innerHTML=cl.length?'<tr><th>Country</th><th class="r">Downloads</th><th class="r">Purchases</th><th class="r">Net</th></tr>'+cl.map(([c,v])=>`<tr><td>${esc(CN[c]||c)}</td><td class="r">${fmt(v.downloads)}</td><td class="r">${fmt(v.purchases)}</td><td class="r">${money(v.keptUSD)}</td></tr>`).join(''):'<tr><td class="empty">No data yet.</td></tr>';
+  // devices
+  const DV={};days.forEach(d=>Object.entries(d.devices||{}).forEach(([k,v])=>DV[k]=(DV[k]||0)+v));const dt=sum(Object.values(DV),v=>v);
+  $('devices').innerHTML=dt?Object.entries(DV).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div style="display:flex;justify-content:space-between"><span>${esc(k)}</span><span class="s">${fmt(v)} · ${pct(v,dt)}</span></div><div class="bar" style="margin-bottom:8px"><i style="width:${100*v/dt}%"></i></div>`).join(''):'<div class="empty">No downloads yet.</div>';
+  // status
+  const rs=D.review,b=D.builds||[];let h='';
+  if(st)h+=`<div class="row"><span>Version ${esc(st.version)}</span><span class="${tone(st.state)}">${esc(nice(st.state))}</span></div>`;
+  if(rs)h+=`<div class="row"><span>Last review</span><span class="${tone(rs.state)}">${esc(nice(rs.state))}${rs.submitted?' · sent '+ago(rs.submitted):''}</span></div>`;
+  b.forEach(x=>h+=`<div class="row"><span>Build ${esc(x.build)}</span><span class="s">${x.state==='VALID'?'ready':esc(String(x.state).toLowerCase())} · ${ago(x.uploaded)}</span></div>`);
+  h+=`<div class="row"><a href="https://apps.apple.com/app/id6815023745" target="_blank" rel="noopener">App Store page ↗</a><a href="https://appstoreconnect.apple.com/apps/6815023745" target="_blank" rel="noopener">App Store Connect ↗</a></div>`;
+  $('status').innerHTML=h;
+  // ratings
+  const sr=(D.storeRating||D.ratings),avg=rv.length?sum(rv,r=>r.rating)/rv.length:0,tot=sr?sr.count:rv.length,av=sr?sr.avg:avg;
+  const cn=sr&&sr.counts,wr=[0,0,0,0,0];rv.forEach(r=>wr[r.rating-1]++);const cmax=Math.max(1,...(cn||wr));
+  const rows=cn?'<div class="dist2">'+[5,4,3,2,1].map(s=>`<div class="srow${rfilter==s?' on':''}" data-s="${s}"><span>${s}★</span><div class="bar" style="margin:0"><i style="width:${100*cn[5-s]/cmax}%;background:#f59e0b"></i></div><span class="s">${cn[5-s]} (${wr[s-1]} written)</span></div>`).join('')+'</div>':`<div class="s" style="margin-bottom:8px">${rv.length} with a written review · ${Math.max(0,tot-rv.length)} stars only</div>`;
+  $('dist').innerHTML=tot?`<div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:4px"><span class="v" style="margin:0">${av.toFixed(1)}</span><span class="stars">${stars(Math.round(av))}</span><span class="s">${tot} rating${tot==1?'':'s'}</span></div>`+rows:'<div class="empty">No ratings yet.</div>';
+  document.querySelectorAll('#dist .srow').forEach(e=>e.onclick=()=>{rfilter=rfilter==e.dataset.s?'all':+e.dataset.s;document.querySelectorAll('#rf button').forEach(x=>x.classList.toggle('on',rfilter==='all'));render2()});
+  renderReviews();chart();
+}
+const stars=n=>'★'.repeat(n)+'<i>'+'★'.repeat(5-n)+'</i>';
+function render2(){document.querySelectorAll('#dist .srow').forEach(e=>e.classList.toggle('on',rfilter==e.dataset.s));renderReviews()}
+function renderReviews(){const all=D.reviews||[],rv=all.filter(r=>rfilter==='all'||r.rating===rfilter);
+  let h=rv.length?rv.slice(0,60).map(r=>`<div class="rev"><span class="stars">${stars(r.rating)}</span> <b>${esc(r.title)}</b><div>${esc(r.body)}</div><div class="s">${esc(r.who)} · ${esc(CN[r.country]||r.country||'')} · ${ago(r.date)}</div></div>`).join(''):'<div class="empty">No written reviews'+(rfilter==='all'?' yet':' for this star')+'.</div>';
+  const sr=D.storeRating||D.ratings,cn=sr&&sr.counts;
+  if(cn){const n=rfilter==='all'?sr.count-all.length:cn[5-rfilter]-all.filter(r=>r.rating===rfilter).length;if(n>0)h+=`<div class="s" style="padding:8px 0">+ ${n} rating${n==1?'':'s'} with no written review</div>`}
+  $('reviews').innerHTML=h}
+function seg(id,attr,cb){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cb(b.dataset[attr])})}
+seg('metric','m',v=>{metric=v;D&&chart()});seg('range','r',v=>{range=+v;D&&chart()});seg('rf','f',v=>{rfilter='all';D&&render2()});
+
+// Data source: on the Mac's home server it's plain data.json. On the public site it's data.enc.json,
+// AES-GCM encrypted on the Mac; the password never leaves this browser.
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function decrypt(E,pw){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(E.salt),iterations:200000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(E.iv)},key,b64(E.ct))));
+}
+const store={get(){try{return localStorage.getItem('hq_pw')||sessionStorage.getItem('hq_pw')}catch(e){return null}},
+  set(pw,keep){try{(keep?localStorage:sessionStorage).setItem('hq_pw',pw)}catch(e){}},
+  clear(){try{localStorage.removeItem('hq_pw');sessionStorage.removeItem('hq_pw')}catch(e){}}};
+let local=null;
+async function load(){
+  if(local!==false){try{const r=await fetch('data.json',{cache:'no-store'});if(r.ok&&/json/.test(r.headers.get('content-type')||'')){local=true;D=await r.json();$('lock').hidden=true;$('out').hidden=true;return render()}}catch(e){}local=false}
+  let E;try{E=await (await fetch('data.enc.json',{cache:'no-store'})).json()}catch(e){$('lock').hidden=false;$('lockErr').textContent='Could not load data.';return}
+  const pw=store.get();if(!pw){$('lock').hidden=false;return}
+  try{D=await decrypt(E,pw);$('lock').hidden=true;render()}
+  catch(e){store.clear();$('app').hidden=true;$('lock').hidden=false;$('lockErr').textContent='Wrong password.'}
+}
+$('lockForm').onsubmit=async ev=>{ev.preventDefault();store.set($('lockPw').value,$('lockKeep').checked);$('lockErr').textContent='';await load()};
+$('out').onclick=ev=>{ev.preventDefault();store.clear();location.reload()};
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>D&&chart(),150)});
+load();setInterval(load,10*60*1000);
+</script>
+</body>
+</html>
