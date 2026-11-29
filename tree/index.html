@@ -236,7 +236,7 @@ function render(){
   if(st)h+=`<div class="row"><span>Version ${esc(st.version)}</span><span class="${tone(st.state)}">${esc(nice(st.state))}</span></div>`;
   if(rs)h+=`<div class="row"><span>Last review</span><span class="${tone(rs.state)}">${esc(nice(rs.state))}${rs.submitted?' · sent '+ago(rs.submitted):''}</span></div>`;
   b.forEach(x=>h+=`<div class="row"><span>Build ${esc(x.build)}</span><span class="s">${x.state==='VALID'?'ready':esc(String(x.state).toLowerCase())} · ${ago(x.uploaded)}</span></div>`);
-  h+=`<div class="row"><a href="https://apps.apple.com/app/id6815023745" target="_blank" rel="noopener">App Store page ↗</a><a href="https://appstoreconnect.apple.com/apps/6815023745" target="_blank" rel="noopener">App Store Connect ↗</a></div>`;
+  h+=`<div class="row"><a href="https://apps.apple.com/app/id6836867384" target="_blank" rel="noopener">App Store page ↗</a><a href="https://appstoreconnect.apple.com/apps/6836867384" target="_blank" rel="noopener">App Store Connect ↗</a></div>`;
   $('status').innerHTML=h;
   // ratings
   const sr=(D.storeRating||D.ratings),avg=rv.length?sum(rv,r=>r.rating)/rv.length:0,tot=sr?sr.count:rv.length,av=sr?sr.avg:avg;
